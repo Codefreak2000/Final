@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cavite State Unimall
+  </title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-brand">
+      <img src="assets/images/CvSU Logo.png" alt="CvSU Logo" class="site-logo">
+      <h1>CvSU Unimall Food Kiosk</h1>
+    </div>
+
+    <button type="button" id="offline-toggle">● Online</button>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Kiosk Menu</a>
+      <a href="pages/budget_manager.html">Budget Manager</a>
+      <a href="pages/seller_login.html">Seller Portal</a>
+    </nav>
+  </header>
+
+  <div id="offline-banner" role="status" hidden>
+    ⚠ Offline Mode — showing the menu saved on this device. Live queue badges are paused until back online.
+  </div>
+
+  <section class="kiosk-controls" aria-label="Search and filters">
+    <input type="search" id="search-input" placeholder="Search food or stores…" aria-label="Search food or stores">
+
+    <select id="category-filter" aria-label="Filter by category">
+      <option value="all">All Categories</option>
+      <option value="Rice Meals">Rice Meals</option>
+      <option value="Snacks">Snacks</option>
+      <option value="Drinks">Drinks</option>
+      <option value="Desserts">Desserts</option>
+    </select>
+
+    <button type="button" id="surprise-btn">🎲 Im hungry! </button>
+  </section>
+
+  <main>
+    <p id="results-count" class="empty-note" style="padding: 0 1.25rem 0.75rem; text-align: left;" aria-live="polite"></p>
+    <div id="food-grid" class="food-grid"></div>
+  </main>
+
+  <footer style="padding: 1rem 1.25rem 2rem; color: #ecfdf5; font-size: 0.85rem;">
+    Menu last updated: <span id="last-synced">—</span>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/kiosk.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unimall — Seller Login</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-brand">
+      <img src="../assets/images/CvSU Logo.png" alt="CvSU Logo" class="site-logo">
+      <h1>Unimall — Seller Portal</h1>
+    </div>
+    
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Kiosk Menu</a>
+      <a href="budget_manager.html">Budget Manager</a>
+      <a href="seller_login.html" aria-current="page">Seller Portal</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+
+    <!--seller login-->
+    <section id="login-card" class="auth-card" aria-labelledby="login-title">
+      <h2 id="login-title">Seller Login</h2>
+
+      <form id="seller-login-form" novalidate>
+        <div class="form-field">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" required>
+        </div>
+
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <p id="login-error" role="alert"></p>
+
+        <button type="submit" class="btn-primary">Log In</button>
+      </form>
+
+      <p style="margin: 1rem 0 0; text-align: center; font-size: 0.95rem;">
+        New stall vendor?
+        <a href="#" id="show-register-link" style="font-weight: 700;">Create a Seller Account</a>
+      </p>
+    </section>
+
+    <!--seller account-->
+    <section id="register-card" class="auth-card" aria-labelledby="register-title" hidden>
+      <h2 id="register-title">Add Seller Account</h2>
+
+      <form id="seller-register-form" novalidate>
+        <div class="form-field">
+          <label for="reg-store-name">Store Name</label>
+          <input type="text" id="reg-store-name" placeholder="e.g. Mang Jekob's Tapsihan" required>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-tagline">Store Tagline</label>
+          <input type="text" id="reg-tagline" placeholder="e.g. Saktong preso para sa kabsuhenyo!">
+        </div>
+
+        <div class="form-field">
+          <label for="reg-stall">Stall / Counter Number</label>
+          <input type="text" id="reg-stall" placeholder="e.g. Counter #67" required>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" autocomplete="username" autocapitalize="none" placeholder="e.g. mangjekob" required>
+        </div>
+
+        <div class="form-field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" autocomplete="new-password" required>
+        </div>
+
+        <p id="register-error" role="alert" style="min-height: 1.3em; margin: 0 0 0.75rem; color: var(--color-danger); font-weight: 700;"></p>
+
+        <button type="submit" class="btn-primary">Create Account &amp; Enter Dashboard</button>
+      </form>
+
+      <p style="margin: 1rem 0 0; text-align: center; font-size: 0.95rem;">
+        Already have an account?
+        <a href="#" id="show-login-link" style="font-weight: 700;">Back to Login</a>
+      </p>
+    </section>
+
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/seller.js"></script>
+</body>
+</html>

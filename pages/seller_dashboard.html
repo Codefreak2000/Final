@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unimall — Seller Dashboard</title>
+
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <style>
+    :root { --accent: #059669; }
+
+    .dash-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      padding: 1rem;
+      border-bottom: 4px solid var(--accent);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .dash-header h1 { margin: 0; flex: 1 1 260px; color: var(--accent); }
+    .dash-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+    .sync-badge {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .sync-badge.is-online { background: #d1fae5; color: #047857; }
+    .sync-badge.is-offline { background: #fef3c7; color: #b45309; }
+
+    .dash-link,
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .dash-link:hover,
+    .btn:hover { background: var(--accent); color: #fff; }
+    .btn-solid { background: var(--accent); color: #fff; }
+    .btn-solid:hover { opacity: 0.9; }
+    .btn-danger { border-color: #b91c1c; color: #b91c1c; }
+    .btn-danger:hover { background: #b91c1c; color: #fff; }
+
+    .dash-main {
+      display: grid;
+      gap: 1.25rem;
+      padding: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .dash-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .dash-panel h2 { margin-top: 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-field label { font-weight: 600; font-size: 0.9rem; }
+    .form-field input,
+    .form-field select {
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .form-field input[type="color"] { padding: 0.15rem; height: 2.4rem; }
+    .form-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+    .menu-table-wrap { overflow-x: auto; margin-top: 1.25rem; }
+    .menu-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    .menu-table th,
+    .menu-table td {
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .menu-table .item-meta { color: #64748b; font-size: 0.8rem; }
+    .price-input { width: 6rem; padding: 0.35rem 0.5rem; border: 1px solid #94a3b8; border-radius: 6px; }
+    .queue-select { padding: 0.35rem 0.5rem; border: 1px solid #94a3b8; border-radius: 6px; }
+    .avail-btn {
+      padding: 0.3rem 0.75rem;
+      border: none;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .avail-btn.available { background: #047857; }
+    .avail-btn.sold-out { background: #b91c1c; }
+    .empty-note { color: #64748b; font-style: italic; text-align: center; }
+
+    .dash-message {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      max-width: 340px;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+    }
+    .dash-message.success { background: #047857; }
+    .dash-message.error { background: #b91c1c; }
+  </style>
+</head>
+<body>
+  <header class="dash-header">
+    <div class="site-brand">
+      <img src="../assets/images/CvSU Logo.png" alt="CvSU Logo" class="site-logo">
+      <h1 id="dash-store-title">Loading...</h1>
+    </div>
+    <div class="dash-actions">
+      <span id="dash-sync-status" class="sync-badge">Checking…</span>
+      <a class="dash-link" href="../index.html">Preview on Kiosk</a>
+      <button type="button" id="logout-btn" class="btn btn-danger">Logout</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="dash-panel" aria-labelledby="store-panel-title">
+      <h2 id="store-panel-title">Storefront Customization</h2>
+
+      <form id="store-settings-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="edit-store-name">Store Name</label>
+            <input type="text" id="edit-store-name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-tagline">Store Tagline</label>
+            <input type="text" id="edit-tagline">
+          </div>
+
+          <div class="form-field">
+            <label for="edit-stall">Stall Number</label>
+            <input type="text" id="edit-stall" placeholder="e.g. Stall #2" required>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-color">Theme Accent Color</label>
+            <input type="color" id="edit-color" value="#059669">
+          </div>
+
+          <div class="form-field">
+            <label for="edit-status">Operating Status</label>
+            <select id="edit-status">
+              <option value="open">Open Now</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-solid">Save Storefront Changes</button>
+          <button type="button" id="reset-demo-btn" class="btn btn-danger">Reset All Data</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="dash-panel" aria-labelledby="menu-panel-title">
+      <h2 id="menu-panel-title">Menu Management</h2>
+
+      <form id="add-food-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="food-name">Food Name</label>
+            <input type="text" id="food-name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="food-price">Price (PHP)</label>
+            <input type="number" id="food-price" min="0" step="1" required>
+          </div>
+
+          <div class="form-field">
+            <label for="food-category">Category</label>
+            <select id="food-category">
+              <option value="Rice Meals">Rice Meals</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="food-queue">Queue Status</label>
+            <select id="food-queue">
+              <option value="No Line">No Line</option>
+              <option value="Busy">Busy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-solid">Add New Food Item</button>
+        </div>
+      </form>
+
+      <div class="menu-table-wrap">
+        <table class="menu-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Price (₱)</th>
+              <th scope="col">Queue</th>
+              <th scope="col">Availability</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="seller-menu-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="dash-message" class="dash-message" role="status" aria-live="polite" hidden></div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/seller.js"></script>
+</body>
+</html>

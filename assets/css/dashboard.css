@@ -71,11 +71,6 @@
   outline: none;
 }
 
-.form-field small {
-  color: var(--color-muted);
-  font-size: 0.8rem;
-}
-
 .auth-container {
   display: flex;
   flex-direction: column;
@@ -284,7 +279,6 @@
 .avail-btn.available { background: var(--color-success); }
 .avail-btn.sold-out  { background: var(--color-danger); }
 
-/* "No items yet" row */
 .menu-table .empty-note {
   padding: 1.5rem 1rem;
   color: var(--color-muted);

@@ -147,7 +147,7 @@ function initDashboardPage() {
 
   document.getElementById('store-settings-form').addEventListener('submit', handleSaveStore);
   document.getElementById('add-food-form').addEventListener('submit', handleAddFood);
-  document.getElementById('reset-demo-btn').addEventListener('click', handleResetDemo);
+  document.getElementById('reset-data-btn').addEventListener('click', handleResetData);
   document.getElementById('logout-btn').addEventListener('click', handleLogout);
 
   const menuBody = document.getElementById('seller-menu-list');
@@ -234,9 +234,9 @@ function handleSaveStore(event) {
   showMessage(savedText('Storefront changes saved!'), 'success');
 }
 
-function handleResetDemo() {
+function handleResetData() {
   const sure = confirm(
-    'Reset ALL demo data? This removes every change made to stores and menus.'
+    'Reset all store and menu data? This removes every change made to stores and menus.'
   );
   if (!sure) return;
 
@@ -245,7 +245,7 @@ function handleResetDemo() {
   renderDashboardHeader();
   fillStoreForm();
   renderMenuTable();
-  showMessage('Demo data has been reset to the defaults.', 'success');
+  showMessage('All data has been reset to defaults.', 'success');
 }
 
 function handleLogout() {

@@ -1,66 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unimall — Student Budget Manager</title>
-  <link rel="stylesheet" href="../assets/css/main.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unimall — Student Budget Manager</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-brand">
+        <img
+          src="../assets/images/CvSU Logo.png"
+          alt="CvSU Logo"
+          class="site-logo"
+        />
+        <h1>Unimall — Student Budget Manager</h1>
+      </div>
 
-  <header class="site-header">
-    <div class="site-brand">
-      <img src="../assets/images/CvSU Logo.png" alt="CvSU Logo" class="site-logo">
-      <h1>Unimall — Student Budget Manager</h1>
-    </div>
+      <span id="budget-connection-badge" class="connection-badge"
+        >● Online</span
+      >
 
-    <span id="budget-connection-badge" class="connection-badge">● Online</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Kiosk Menu</a>
+        <a href="budget_manager.html" aria-current="page">Budget Manager</a>
+        <a href="seller_login.html">Seller Portal</a>
+      </nav>
+    </header>
 
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="../index.html">Kiosk Menu</a>
-      <a href="budget_manager.html" aria-current="page">Budget Manager</a>
-      <a href="seller_login.html">Seller Portal</a>
-    </nav>
-  </header>
+    <section class="budget-hero" aria-label="Allowance input">
+      <div class="budget-input-group">
+        <label for="budget-input"
+          ><strong>Enter Your Allowance (₱):</strong></label
+        >
+        <input type="number" id="budget-input" value="100" min="10" step="5" />
+        <button type="button" id="find-meals-btn" class="surprise-btn">
+          Find Meals
+        </button>
+      </div>
 
-  <section class="budget-hero" aria-label="Allowance input">
-    <div class="budget-input-group">
-      <label for="budget-input"><strong>Enter Your Allowance (₱):</strong></label>
-      <input type="number" id="budget-input" value="100" min="10" step="5">
-      <button type="button" id="find-meals-btn" class="surprise-btn">Find Meals</button>
-    </div>
+      <div
+        class="budget-presets"
+        role="group"
+        aria-label="Quick allowance presets"
+      >
+        <span>Quick Presets:</span>
+        <button type="button" class="preset-btn" data-amount="50">₱50</button>
+        <button type="button" class="preset-btn" data-amount="75">₱75</button>
+        <button type="button" class="preset-btn" data-amount="100">₱100</button>
+        <button type="button" class="preset-btn" data-amount="150">₱150</button>
 
-    <div class="budget-presets" role="group" aria-label="Quick allowance presets">
-      <span>Quick Presets:</span>
-      <button type="button" class="preset-btn" data-amount="50">₱50</button>
-      <button type="button" class="preset-btn" data-amount="75">₱75</button>
-      <button type="button" class="preset-btn" data-amount="100">₱100</button>
-      <button type="button" class="preset-btn" data-amount="150">₱150</button>
-
-      <select id="combo-preference" aria-label="Suggestion type">
-        <option value="all">All Suggestions</option>
-        <option value="combos">Full Combos Only (Meal + Drink/Snack)</option>
-        <option value="solo">Solo Items Only</option>
-      </select>
-    </div>
-  </section>
-
-  <main class="budget-results">
-    <p id="budget-summary-msg" class="budget-summary-msg" aria-live="polite"></p>
-
-    <section id="combo-section" class="budget-section">
-      <h2>🍱 Suggested Meal Combos Within Budget</h2>
-      <div id="combo-grid" class="combo-grid"></div>
+        <select id="combo-preference" aria-label="Suggestion type">
+          <option value="all">All Suggestions</option>
+          <option value="combos">Full Combos Only (Meal + Drink/Snack)</option>
+          <option value="solo">Solo Items Only</option>
+        </select>
+      </div>
     </section>
 
-    <section id="solo-section" class="budget-section">
-      <h2>🍽️ Individual Items Within Budget</h2>
-      <div id="solo-grid" class="food-grid" style="padding: 0;"></div>
-    </section>
-  </main>
+    <main class="budget-results">
+      <p
+        id="budget-summary-msg"
+        class="budget-summary-msg"
+        aria-live="polite"
+      ></p>
 
-  <script src="../assets/js/data.js"></script>
-  <script src="../assets/js/budget_manager.js"></script>
-</body>
+      <section id="combo-section" class="budget-section">
+        <h2>🍱 Suggested Meal Combos Within Budget</h2>
+        <div id="combo-grid" class="combo-grid"></div>
+      </section>
+
+      <section id="solo-section" class="budget-section">
+        <h2>🍽️ Individual Items Within Budget</h2>
+        <div id="solo-grid" class="food-grid" style="padding: 0"></div>
+      </section>
+    </main>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/budget_manager.js"></script>
+  </body>
 </html>

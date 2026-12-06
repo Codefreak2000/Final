@@ -1,36 +1,41 @@
 const FOOD_PLACEHOLDER =
-  'data:image/svg+xml;utf8,' + encodeURIComponent(
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">' +
-    '<rect width="320" height="180" fill="#e2e8f0"/>' +
-    '<text x="160" y="105" font-size="48" text-anchor="middle">🍽️</text></svg>'
+      '<rect width="320" height="180" fill="#e2e8f0"/>' +
+      '<text x="160" y="105" font-size="48" text-anchor="middle">🍽️</text></svg>',
   );
 
 function escapeHtml(text) {
-  const div = document.createElement('div');
+  const div = document.createElement("div");
   div.textContent = String(text);
   return div.innerHTML;
 }
 
 function formatPrice(price) {
   const num = Number(price);
-  return '₱' + (Number.isInteger(num) ? num : num.toFixed(2));
+  return "₱" + (Number.isInteger(num) ? num : num.toFixed(2));
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   updateConnectionBadge();
 
-  const budgetInput = document.getElementById('budget-input');
+  const budgetInput = document.getElementById("budget-input");
   const params = new URLSearchParams(window.location.search);
-  if (params.get('budget')) {
-    budgetInput.value = Number(params.get('budget')) || 100;
+  if (params.get("budget")) {
+    budgetInput.value = Number(params.get("budget")) || 100;
   }
 
-  document.getElementById('find-meals-btn').addEventListener('click', generateSuggestions);
-  budgetInput.addEventListener('input', generateSuggestions);
-  document.getElementById('combo-preference').addEventListener('change', generateSuggestions);
+  document
+    .getElementById("find-meals-btn")
+    .addEventListener("click", generateSuggestions);
+  budgetInput.addEventListener("input", generateSuggestions);
+  document
+    .getElementById("combo-preference")
+    .addEventListener("change", generateSuggestions);
 
-  document.querySelectorAll('.preset-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
       budgetInput.value = btn.dataset.amount;
       generateSuggestions();
     });
@@ -40,27 +45,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function updateConnectionBadge() {
-  const badge = document.getElementById('budget-connection-badge');
+  const badge = document.getElementById("budget-connection-badge");
   if (!badge) return;
 
   const isOffline = getOfflineMode();
-  badge.textContent = isOffline ? '● Offline Mode (Cached)' : '● Online';
-  badge.classList.toggle('is-offline', isOffline);
+  badge.textContent = isOffline ? "● Offline Mode (Cached)" : "● Online";
+  badge.classList.toggle("is-offline", isOffline);
 }
 
 function generateSuggestions() {
-  const budget = Number(document.getElementById('budget-input').value);
-  const pref = document.getElementById('combo-preference').value;
-  const summaryMsg = document.getElementById('budget-summary-msg');
-  const comboSection = document.getElementById('combo-section');
-  const soloSection = document.getElementById('solo-section');
-  const comboGrid = document.getElementById('combo-grid');
-  const soloGrid = document.getElementById('solo-grid');
+  const budget = Number(document.getElementById("budget-input").value);
+  const pref = document.getElementById("combo-preference").value;
+  const summaryMsg = document.getElementById("budget-summary-msg");
+  const comboSection = document.getElementById("combo-section");
+  const soloSection = document.getElementById("solo-section");
+  const comboGrid = document.getElementById("combo-grid");
+  const soloGrid = document.getElementById("solo-grid");
 
   if (Number.isNaN(budget) || budget <= 0) {
-    summaryMsg.textContent = 'Please enter a valid allowance greater than ₱0.';
-    comboGrid.innerHTML = '';
-    soloGrid.innerHTML = '';
+    summaryMsg.textContent = "Please enter a valid allowance greater than ₱0.";
+    comboGrid.innerHTML = "";
+    soloGrid.innerHTML = "";
     return;
   }
 
@@ -77,8 +82,12 @@ function generateSuggestions() {
     .filter(({ item }) => item.price <= budget)
     .sort((a, b) => b.item.price - a.item.price);
 
-  const mains = availableEntries.filter(({ item }) => item.category === 'Rice Meals');
-  const sides = availableEntries.filter(({ item }) => item.category !== 'Rice Meals');
+  const mains = availableEntries.filter(
+    ({ item }) => item.category === "Rice Meals",
+  );
+  const sides = availableEntries.filter(
+    ({ item }) => item.category !== "Rice Meals",
+  );
 
   const combos = [];
   for (const main of mains) {
@@ -92,25 +101,29 @@ function generateSuggestions() {
 
   combos.sort((a, b) => b.total - a.total);
 
-  comboSection.hidden = (pref === 'solo');
-  soloSection.hidden = (pref === 'combos');
+  comboSection.hidden = pref === "solo";
+  soloSection.hidden = pref === "combos";
 
   if (soloMatches.length === 0) {
-    const cheapest = [...availableEntries].sort((a, b) => a.item.price - b.item.price)[0];
+    const cheapest = [...availableEntries].sort(
+      (a, b) => a.item.price - b.item.price,
+    )[0];
     summaryMsg.textContent = cheapest
       ? `No items fit ${formatPrice(budget)}. The cheapest available item is ${cheapest.item.name} at ${formatPrice(cheapest.item.price)}.`
-      : 'No items are currently available.';
+      : "No items are currently available.";
   } else {
     summaryMsg.textContent = `Showing ${combos.length} meal combo(s) and ${soloMatches.length} solo item(s) within ${formatPrice(budget)}.`;
   }
 
-  comboGrid.innerHTML = combos.length === 0
-    ? `<p class="empty-note">No 2-item meal combos fit within ${formatPrice(budget)}. Try a higher budget or check solo items below!</p>`
-    : combos.map(buildComboCard).join('');
+  comboGrid.innerHTML =
+    combos.length === 0
+      ? `<p class="empty-note">No 2-item meal combos fit within ${formatPrice(budget)}. Try a higher budget or check solo items below!</p>`
+      : combos.map(buildComboCard).join("");
 
-  soloGrid.innerHTML = soloMatches.length === 0
-    ? `<p class="empty-note">No individual items fit within ${formatPrice(budget)}.</p>`
-    : soloMatches.map((entry) => buildSoloCard(entry, budget)).join('');
+  soloGrid.innerHTML =
+    soloMatches.length === 0
+      ? `<p class="empty-note">No individual items fit within ${formatPrice(budget)}.</p>`
+      : soloMatches.map((entry) => buildSoloCard(entry, budget)).join("");
 }
 
 function buildComboCard({ main, side, total, change }) {
@@ -134,7 +147,7 @@ function buildComboCard({ main, side, total, change }) {
 
 function buildSoloCard({ item, seller }, budget) {
   const change = budget - item.price;
- 
+
   return `
     <article class="food-card">
       <img src="${FOOD_PLACEHOLDER}" alt="${escapeHtml(item.name)}">

@@ -18,7 +18,10 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, opacity 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    opacity 0.15s;
 }
 
 .btn:hover,
@@ -31,7 +34,9 @@
   background: var(--accent);
   color: #ffffff;
 }
-.btn-solid:hover { opacity: 0.88; }
+.btn-solid:hover {
+  opacity: 0.88;
+}
 
 .btn-danger {
   border-color: var(--color-danger);
@@ -93,9 +98,13 @@
   box-shadow: var(--shadow-md);
 }
 
-.auth-card h2 { margin-top: 0; }
+.auth-card h2 {
+  margin-top: 0;
+}
 
-.auth-card .form-field { margin-bottom: 1rem; }
+.auth-card .form-field {
+  margin-bottom: 1rem;
+}
 
 .btn-primary {
   width: 100%;
@@ -111,7 +120,9 @@
   cursor: pointer;
   transition: background 0.15s;
 }
-.btn-primary:hover { background: var(--color-primary-dark); }
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
 
 #login-error {
   min-height: 1.3em;
@@ -156,8 +167,14 @@
   font-size: 0.85rem;
   font-weight: 700;
 }
-.sync-badge.is-online  { background: var(--color-success-bg); color: var(--color-success); }
-.sync-badge.is-offline { background: var(--color-warning-bg); color: var(--color-warning); }
+.sync-badge.is-online {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.sync-badge.is-offline {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
 
 .dash-main {
   display: grid;
@@ -236,7 +253,9 @@
   text-transform: uppercase;
 }
 
-.menu-table tbody tr:hover { background: rgba(209, 250, 229, 0.45); }
+.menu-table tbody tr:hover {
+  background: rgba(209, 250, 229, 0.45);
+}
 
 .menu-table .item-meta {
   color: var(--color-muted);
@@ -255,7 +274,9 @@
   font-size: 0.95rem;
 }
 
-.price-input { width: 6rem; }
+.price-input {
+  width: 6rem;
+}
 
 .price-input:focus,
 .queue-select:focus {
@@ -275,9 +296,15 @@
   cursor: pointer;
   transition: opacity 0.15s;
 }
-.avail-btn:hover { opacity: 0.85; }
-.avail-btn.available { background: var(--color-success); }
-.avail-btn.sold-out  { background: var(--color-danger); }
+.avail-btn:hover {
+  opacity: 0.85;
+}
+.avail-btn.available {
+  background: var(--color-success);
+}
+.avail-btn.sold-out {
+  background: var(--color-danger);
+}
 
 .menu-table .empty-note {
   padding: 1.5rem 1rem;
@@ -298,24 +325,41 @@
   font-weight: 700;
   box-shadow: var(--shadow-md);
 }
-.dash-message.success { background: var(--color-success); }
-.dash-message.error   { background: var(--color-danger); }
+.dash-message.success {
+  background: var(--color-success);
+}
+.dash-message.error {
+  background: var(--color-danger);
+}
 
 @media (max-width: 1000px) {
-  .dash-main { grid-template-columns: 1fr; }
+  .dash-main {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 700px) {
-  .dash-header { padding: 0.9rem 1rem; }
-  .dash-header h1 { font-size: 1.3rem; }
-  .dash-main { padding: 1rem; }
+  .dash-header {
+    padding: 0.9rem 1rem;
+  }
+  .dash-header h1 {
+    font-size: 1.3rem;
+  }
+  .dash-main {
+    padding: 1rem;
+  }
 
-  .menu-table thead { display: none; }
+  .menu-table thead {
+    display: none;
+  }
 
   .menu-table,
   .menu-table tbody,
   .menu-table tr,
-  .menu-table td { display: block; width: 100%; }
+  .menu-table td {
+    display: block;
+    width: 100%;
+  }
 
   .menu-table tr {
     margin-bottom: 0.9rem;
@@ -332,12 +376,22 @@
     padding: 0.5rem 0;
     border-bottom: 1px solid #d1fae5;
   }
-  .menu-table td:last-child { border-bottom: none; }
+  .menu-table td:last-child {
+    border-bottom: none;
+  }
 
-  .menu-table td:nth-child(2)::before { content: "Price (₱)"; }
-  .menu-table td:nth-child(3)::before { content: "Queue"; }
-  .menu-table td:nth-child(4)::before { content: "Availability"; }
-  .menu-table td:nth-child(5)::before { content: "Actions"; }
+  .menu-table td:nth-child(2)::before {
+    content: "Price (₱)";
+  }
+  .menu-table td:nth-child(3)::before {
+    content: "Queue";
+  }
+  .menu-table td:nth-child(4)::before {
+    content: "Availability";
+  }
+  .menu-table td:nth-child(5)::before {
+    content: "Actions";
+  }
   .menu-table td::before {
     color: var(--color-muted);
     font-size: 0.8rem;
@@ -345,8 +399,15 @@
     text-transform: uppercase;
   }
 
-  .menu-table .empty-note { display: block; }
-  .menu-table .empty-note::before { content: none; }
+  .menu-table .empty-note {
+    display: block;
+  }
+  .menu-table .empty-note::before {
+    content: none;
+  }
 
-  .dash-message { left: 1rem; max-width: none; }
+  .dash-message {
+    left: 1rem;
+    max-width: none;
+  }
 }
